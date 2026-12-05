@@ -47,3 +47,5 @@ codex exec --ephemeral --skip-git-repo-check --sandbox read-only \
   > "$trace"
 less "$trace"
 ```
+
+本机已用四个独立 Codex 会话检查隐式触发、指定调用、原生设置面板实现和普通终端问题。设置面板另经 Swift 6 编译及 8 项 AppKit 运行断言。[实测环境和结果](docs/skill-verification.md)
