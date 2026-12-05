@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "project": null,
+  "candidate": {
+    "commit": null,
+    "bundle_version": null,
+    "bundle_identifier": null,
+    "sdk": null,
+    "deployment_target": null,
+    "architecture": null
+  },
+  "baseline": {
+    "commit": null,
+    "bundle_version": null,
+    "artifacts": []
+  },
+  "environments": [
+    {
+      "id": "desktop-1",
+      "os": null,
+      "os_build": null,
+      "hardware": null,
+      "window_size_pt": [
+        null,
+        null
+      ],
+      "display_scale": null,
+      "display_hz": null,
+      "input_method": null,
+      "test_commands": [],
+      "fixture_version": null
+    }
+  ],
+  "steps": [
+    {
+      "id": "00",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "task_contract": []
+      }
+    },
+    {
+      "id": "01",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "environment": [],
+        "baseline": []
+      }
+    },
+    {
+      "id": "02",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "window_matrix": []
+      }
+    },
+    {
+      "id": "03",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "material_inventory": []
+      }
+    },
+    {
+      "id": "04",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "typography_and_assets": []
+      }
+    },
+    {
+      "id": "05",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "input_geometry": [],
+        "ink_samples": []
+      }
+    },
+    {
+      "id": "06",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "keyboard_and_ime": []
+      }
+    },
+    {
+      "id": "07",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "control_actions": [],
+        "panel_lifecycle": []
+      }
+    },
+    {
+      "id": "08",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "motion_transitions": []
+      }
+    },
+    {
+      "id": "09",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "page_and_query_correctness": [],
+        "stable_selection": []
+      }
+    },
+    {
+      "id": "10",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "state_and_recovery": []
+      }
+    },
+    {
+      "id": "11",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "appearance_and_accessibility": []
+      }
+    },
+    {
+      "id": "12",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "native_window": [],
+        "functional_checks": []
+      }
+    },
+    {
+      "id": "13",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "performance_runs": []
+      }
+    },
+    {
+      "id": "14",
+      "status": null,
+      "reason": null,
+      "evidence": {
+        "installation_and_release": [],
+        "handoff": []
+      }
+    }
+  ],
+  "ui_cases": [
+    {
+      "id": "search-placeholder-light",
+      "environment": "desktop-1",
+      "status": null,
+      "conditions": {
+        "appearance": "light",
+        "window_active": true,
+        "reduce_motion": false,
+        "reduce_transparency": false,
+        "increase_contrast": false
+      },
+      "action": null,
+      "expected": null,
+      "observed": null,
+      "artifacts": [],
+      "measurements": {
+        "font_postscript": null,
+        "ink_top_pt": null,
+        "ink_bottom_pt": null,
+        "ink_offset_pt": null,
+        "text_contrast_ratio": null,
+        "icon_gap_pt": null,
+        "clear_gap_pt": null
+      }
+    }
+  ],
+  "performance": [
+    {
+      "workload": null,
+      "environment": "desktop-1",
+      "candidate": null,
+      "metric": null,
+      "event_start": null,
+      "event_end": null,
+      "unit": "ms",
+      "warmup_count": null,
+      "sample_count": null,
+      "quantile_method": null,
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "raw_data": null
+    }
+  ],
+  "release": {
+    "channel": null,
+    "tag": null,
+    "url": null,
+    "assets": [
+      {
+        "name": null,
+        "sha256": null,
+        "public_download_verified": null
+      }
+    ],
+    "signature": null,
+    "notarization": null,
+    "launch_verified": null,
+    "ci_url": null
+  },
+  "limitations": [],
+  "rollback": null
+}

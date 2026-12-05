@@ -1,0 +1,85 @@
+# 03 安放系统 Liquid Glass
+
+## 输入
+
+窗口骨架、每个控件的交互语义、系统版本范围、系统外观与辅助功能要求。
+
+## 操作
+
+1. 给每个玻璃面写一句职责。导航、浮动操作和表单主命令适合系统玻璃。结果表、正文、图标密集区和滚动内容用稳定的语义表面。先检查系统控件随 SDK 自动采用的样式。
+2. 按动作等级选择原生样式。普通按钮用 `.buttonStyle(.glass)`，一组操作至多给当前主命令使用 `.glassProminent`。开关保留系统 `Toggle` 与 switch 样式。仅当专属布局需要时，把 `glassEffect(_:in:)` 加到已完成几何布局的自定义控制容器。
+3. 从 `regular` 起步。清透表面需要有稳定或可控的背景与充分的辨识度。在亮底、暗底、高纹理和非活动窗口实际观察。少量 tint 承担主次语义，同时用文字或形状保留信息。
+4. 让关联的自定义玻璃项位于同一个局部 `GlassEffectContainer`，量测实际尺寸与间隔。紧邻的形状按预期融合后再启用动效。需独立命令轮廓时给足实际间隙。要给可点击的自定义材质增加系统触压反馈时使用 `.regular.interactive()`。只有同一个语义组使用 `glassEffectUnion(id:namespace:)`。配对的进入和退出效果用同一命名空间与稳定的 `glassEffectID(_:in:)`。
+5. 按合成顺序落位。`NSViewRepresentable` 内的原生编辑器和文字属于材料宿主的内容。SwiftUI 从内容尺寸推导材质，AppKit 给 `NSGlassEffectView.contentView` 赋真实内容。装饰线和非交互符号关闭命中测试并从辅助树隐藏。用最终窗口截图检验文字是否被后加的透明兄弟视图覆盖。
+6. 在减少透明度时用稳定的系统实色加语义边界。保持原生宿主的身份与布局，在材质位置切换 `.identity`。增加对比度适度增强边界和焦点。让系统样式按钮接受系统对材料和外观的调节。
+7. 同一组验证 hover、press、focus、disabled、selected、inactive 及 VoiceOver。合成成本在性能步骤中按地区统计。滚动、每行更新、开关和弹层高频切换都需要检查大面积重绘。
+
+### SwiftUI 原生控制层
+
+```swift
+import SwiftUI
+
+@available(macOS 26.0, *)
+struct SearchCommandStrip: View {
+    @Binding var query: String
+    var showFilters: () -> Void
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    var body: some View {
+        GlassEffectContainer(spacing: 6) {
+            HStack(spacing: 10) {
+                TextField("搜索", text: $query)
+                    .textFieldStyle(.plain)
+                    .padding(.horizontal, 12)
+                    .frame(height: 40)
+                    .frame(maxWidth: .infinity)
+                    .background {
+                        if reduceTransparency {
+                            Capsule().fill(Color(nsColor: .textBackgroundColor))
+                        }
+                    }
+                    .glassEffect(reduceTransparency ? .identity : .regular, in: Capsule())
+
+                Button(action: showFilters) {
+                    Label("匹配选项", systemImage: "line.3.horizontal.decrease")
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.glass)
+                .buttonBorderShape(.capsule)
+                .help("匹配选项")
+            }
+        }
+    }
+}
+```
+
+把示例中的输入主体换为项目原生编辑器后，保留它的状态身份。字形对齐、辅助角色和候选窗口按 [步骤 05](05-search-geometry.md) 和 [步骤 06](06-input-focus.md) 验证。
+
+### AppKit 原生玻璃宿主
+
+```swift
+import AppKit
+
+@available(macOS 26.0, *)
+@MainActor
+func makeControlSurface(content: NSView, cornerRadius: CGFloat) -> NSGlassEffectView {
+    let surface = NSGlassEffectView(frame: .zero)
+    surface.style = .regular
+    surface.cornerRadius = cornerRadius
+    surface.contentView = content
+    if #available(macOS 27.0, *) {
+        surface.effectIsInteractive = true
+    }
+    return surface
+}
+```
+
+同一 macOS 27.2 SDK 中，`NSGlassEffectView` 与 `NSGlassEffectContainerView` 从 26.0 可用，`effectIsInteractive` 从 27.0 可用。用 `#available` 保护相应调用。AppKit 的玻璃宿主由 `contentView` 决定内容位置，同组宿主通过容器批处理。用目标窗口的真实 Auto Layout 约束决定宿主和内容尺寸。[Apple 自定义玻璃](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) · [AppKit 玻璃宿主](https://developer.apple.com/documentation/appkit/nsglasseffectview)
+
+## 验收
+
+每个系统玻璃控件都能在真实窗口被点击并读出目的。控制层与文本的前后顺序正确。在深浅、非活动、减少透明度和增加对比度样本中可识别所有可操作区域。
+
+## 失败后
+
+文字几何正确但看起来发灰，先采样材质前后的同一字形并检查合成层次。轮廓意外粘连时查看容器范围、spacing、真实 shape 和转场锚点。透明度变化时键入中断，排查分支是否替换了文本宿主。

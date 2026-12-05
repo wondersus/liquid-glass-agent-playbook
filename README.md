@@ -2,6 +2,12 @@
 
 给 AI Agent 的简体中文执行手册。把一个原生 macOS 窗口从需求、结构和交互做到实窗验收。覆盖 SwiftUI、AppKit、中文输入、大结果表、窗口动效、辅助功能和打包复验。
 
+**在 Codex 中使用**　把下面这行发给 Codex。安装后，直接描述要做的 macOS 界面，也可以用 `$macos-liquid-glass` 指定调用。[安装、更新与触发验证](INSTALL.md) · [Skill 入口](skills/macos-liquid-glass/SKILL.md)
+
+```text
+$skill-installer 请安装 https://github.com/wondersus/liquid-glass-agent-playbook/tree/main/skills/macos-liquid-glass
+```
+
 先读 [AGENTS.md](AGENTS.md)，把 [实施任务单](templates/implementation-brief.md) 与 [验收记录](templates/acceptance-report.json) 复制到你的目标工程。读取 [工作流清单](workflow.json) 获取步骤依赖和各自需要保存的证据。手册、模板和案例可以独立检出。
 
 | 顺序 | 执行步骤 | 完成时手里有什么 |
