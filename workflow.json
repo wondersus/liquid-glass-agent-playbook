@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "language": "zh-CN",
+  "scope": "macOS native SwiftUI and AppKit",
+  "entrypoint": "AGENTS.md",
+  "brief_template": "templates/implementation-brief.md",
+  "report_template": "templates/acceptance-report.json",
+  "execution": {
+    "mode": "从前置步骤向后执行",
+    "evidence_paths": "目标工程中可重复访问的相对路径。外部发布链接使用 URL",
+    "status": {
+      "pass": "已执行适用验收，记录所用证据",
+      "fail": "实际行为或测量未达到已声明的门槛",
+      "blocked": "缺少具体设备、权限、数据或依赖，验收未能执行",
+      "not_applicable": "目标没有该项能力，说明原因"
+    },
+    "prerequisite_rule": "依赖项完成或经证据说明不适用后再完成对应验收。资料收集和独立测试可以提前",
+    "completion_rule": "用户要求的项均已通过，或者准确报告阻断项及其影响"
+  },
+  "steps": [
+    {
+      "id": "00",
+      "title": "目标与验收范围",
+      "file": "steps/00-brief.md",
+      "depends_on": [],
+      "applies_when": "适用于任意目标工程",
+      "evidence": [
+        "task_contract"
+      ]
+    },
+    {
+      "id": "01",
+      "title": "工具链和基线",
+      "file": "steps/01-baseline.md",
+      "depends_on": [
+        "00"
+      ],
+      "applies_when": "有可运行工程或新建骨架时",
+      "evidence": [
+        "environment",
+        "baseline"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "窗口与响应式布局",
+      "file": "steps/02-window-layout.md",
+      "depends_on": [
+        "01"
+      ],
+      "applies_when": "涉及窗口分区、导航、表格或详情时",
+      "evidence": [
+        "window_matrix"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "系统玻璃与合成",
+      "file": "steps/03-material.md",
+      "depends_on": [
+        "02"
+      ],
+      "applies_when": "涉及原生玻璃材质时",
+      "evidence": [
+        "material_inventory"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "字体和图标",
+      "file": "steps/04-typography-icons.md",
+      "depends_on": [
+        "02"
+      ],
+      "applies_when": "涉及文字、字体、图标或名称时",
+      "evidence": [
+        "typography_and_assets"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "搜索框几何",
+      "file": "steps/05-search-geometry.md",
+      "depends_on": [
+        "03",
+        "04"
+      ],
+      "applies_when": "包含自定义或嵌入式搜索输入时",
+      "evidence": [
+        "input_geometry",
+        "ink_samples"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "输入、快捷键和焦点",
+      "file": "steps/06-input-focus.md",
+      "depends_on": [
+        "02"
+      ],
+      "applies_when": "包含编辑、搜索、快捷键或键盘导航时",
+      "evidence": [
+        "keyboard_and_ime"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "命令、开关和面板",
+      "file": "steps/07-controls-and-panels.md",
+      "depends_on": [
+        "02",
+        "06"
+      ],
+      "applies_when": "包含命令、开关、菜单或窗口面板时",
+      "evidence": [
+        "control_actions",
+        "panel_lifecycle"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "可中断动画",
+      "file": "steps/08-motion.md",
+      "depends_on": [
+        "02",
+        "03"
+      ],
+      "applies_when": "包含动效、可变分栏、选中动画或转场时",
+      "evidence": [
+        "motion_transitions"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "结果表与实时索引",
+      "file": "steps/09-results-and-index.md",
+      "depends_on": [
+        "02",
+        "06"
+      ],
+      "applies_when": "包含异步结果或大数据容器时",
+      "evidence": [
+        "page_and_query_correctness",
+        "stable_selection"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "状态与恢复",
+      "file": "steps/10-workflow-states.md",
+      "depends_on": [
+        "06",
+        "07",
+        "09"
+      ],
+      "applies_when": "涉及加载、保存、搜索、权限或后台任务时",
+      "evidence": [
+        "state_and_recovery"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "外观与辅助功能",
+      "file": "steps/11-accessibility.md",
+      "depends_on": [
+        "03",
+        "04",
+        "06",
+        "07",
+        "08",
+        "10"
+      ],
+      "applies_when": "只要有图形界面",
+      "evidence": [
+        "appearance_and_accessibility"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "原生窗口验收",
+      "file": "steps/12-functional-verification.md",
+      "depends_on": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ],
+      "applies_when": "只要有可运行的图形界面",
+      "evidence": [
+        "native_window",
+        "functional_checks"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "性能回归验收",
+      "file": "steps/13-performance-verification.md",
+      "depends_on": [
+        "12"
+      ],
+      "applies_when": "涉及动效、响应、查询、滚动、启动或占用时",
+      "evidence": [
+        "performance_runs"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "发布包与交接",
+      "file": "steps/14-release.md",
+      "depends_on": [
+        "12",
+        "13"
+      ],
+      "applies_when": "本地交付或外部发布时",
+      "evidence": [
+        "installation_and_release",
+        "handoff"
+      ]
+    }
+  ]
+}
