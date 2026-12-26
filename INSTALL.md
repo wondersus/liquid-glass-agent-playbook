@@ -1,6 +1,6 @@
 # 在 Codex 安装 macOS 液态玻璃 Skill
 
-安装一次后，本机不同工程都能使用 `macos-liquid-glass`。安装单元包含入口、15 个步骤、工作流清单、资料索引、案例、演练、故障索引和两份模板。安装后的指南可以从本地读取。[Skill 目录](skills/macos-liquid-glass)
+安装一次后，本机不同工程都能使用 `macos-liquid-glass`。安装单元包含改造流程、SwiftUI 和 AppKit 实例、只读盘点脚本、分步指南和验收模板。安装后的指南可以从本地读取。[Skill 目录](skills/macos-liquid-glass)
 
 ## 从 Codex 安装
 
@@ -24,6 +24,17 @@ python3 "$codex_dir/skills/.system/skill-installer/scripts/install-skill-from-gi
 ```
 
 安装器会打印目标位置。默认是 `${CODEX_HOME:-$HOME/.codex}/skills/macos-liquid-glass`。遇到同名目录时安装器会停下，保护该目录中的编辑。更新时可先用相同命令附加 `--dest "$(mktemp -d)"` 下载候选副本，对比内容，再把原目录移到技能搜索路径以外保存、将候选副本移到原位置。回滚时换回保存的目录。
+
+## 接手另一个工程
+
+在新项目的对话里使用 `$macos-liquid-glass`，可直接复制[改造提示词](README.md)。不需要把手册或模板放入目标仓库。可选的本地盘点只使用 Python 3.9+ 标准库，在目标工程的根目录执行。
+
+```sh
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/macos-liquid-glass"
+python3 "$skill_dir/scripts/audit_ui.py" .
+```
+
+输出为候选位置、版本线索和跳过统计。用 `--json` 供程序读取。只检查指定目录，不联网、不执行项目脚本。命中并不代表需要改动。详见[改造流程](reference/retrofit.md)。
 
 ## 验证自然触发和指定调用
 

@@ -161,7 +161,11 @@
   ],
   "ui_cases": [
     {
-      "id": "search-placeholder-light",
+      "id": "primary-task-light",
+      "surface": null,
+      "implementation": null,
+      "baseline_behavior": null,
+      "verification_method": null,
       "environment": "desktop-1",
       "status": null,
       "conditions": {

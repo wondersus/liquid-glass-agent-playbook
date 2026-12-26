@@ -1,11 +1,22 @@
 ---
 name: macos-liquid-glass
-description: Design, implement, diagnose, and verify native macOS UI in SwiftUI or AppKit using the Liquid Glass workflow. 用于新建或改进 Mac 应用的原生窗口、侧栏、工具栏、设置界面、搜索输入、动效和辅助功能，包括用户只描述外观或交互症状的情况。适用范围是原生 macOS 图形界面。
+description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI in SwiftUI, AppKit or mixed hosts. 给已有 Mac 软件改液态玻璃 UI、新建原生窗口、改工具栏和侧栏、排查重复背景、设置闪烁、中文输入、焦点、动效或辅助功能问题时使用。只涉及网页 CSS 或命令行逻辑时跳过。
 ---
 
 # macOS 液态玻璃界面
 
-在用户的目标工程中工作。以下链接以本 `SKILL.md` 所在目录为根。构建命令、部署目标和现有 UI 约定取自目标工程。第一次使用先读 [工作流清单](references/workflow.json)，按 `id` 找到步骤页、`depends_on`、`applies_when` 与 `evidence`。一次只展开当前任务所需的页。
+在用户的目标工程中工作。文档链接和脚本路径相对于本 `SKILL.md`。先看目标项目的约定、改动与构建入口。只读评审只交付依据、建议和验证方案。要求实现时，按下面的路径直接做到可验证的改动。
+
+## 给已有应用改造
+
+1. 先读[改造流程](references/reference/retrofit.md)。从一个真实操作追到窗口、状态所有者、动作与快捷键。可在目标工程中用 `python3 "<本技能目录>/scripts/audit_ui.py" .` [只读盘点](scripts/audit_ui.py)。结果是候选位置，继续核对实际编译目标与父视图。跨平台应用先划清原生窗口和内容的边界。
+2. 对照原版、允许的新 SDK 原样构建与最小改动。选一个代表窗口，保留最低系统、框架、文档模型、编辑器身份和原命令。先看系统工具栏的默认分组，优先移除局部重复背景。正文保持可读，悬浮操作才按需加一层玻璃。
+3. 按宿主选[SwiftUI 画布](references/reference/swiftui-retrofit.md)或[AppKit 控制条](references/reference/appkit-retrofit.md)。混合工程明确哪一侧管理布局、焦点与材质。示例仅取所需部分，勿复制入口或创建第二套状态。
+4. 在原入口重走主任务，检查窄窗、浅深背景、键盘和辅助设置。发现行为改变先隔离原因。若要求整应用改造，首个窗口通过后继续覆盖同类窗口和其余指定界面，局部修复只验相关路径。
+
+## 按任务找步骤
+
+[工作流清单](references/workflow.json) 给出各步骤的依赖、适用条件和证据键。只展开本次需要的页。
 
 1. **界定范围。** 从 [00 任务](references/steps/00-brief.md) 确定用户入口、可观察结果和这次交付的形式。实现或回归任务再按 [01 基线](references/steps/01-baseline.md) 记录构建、可运行的窗口和重现条件。仅做诊断时，用已有证据给出判断，并说明哪一次测量能区分剩下的原因。
 2. **选步骤。** 新界面从 02 开始，沿依赖顺序执行适用项。修局部问题时，从下表选入口，沿清单向前核对直接相关的前置条件。可复用同一构建、同一状态下的已有证据，随后重测受影响的用户路径。

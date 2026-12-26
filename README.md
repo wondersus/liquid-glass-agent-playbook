@@ -1,14 +1,39 @@
 # macOS Liquid Glass Agent Playbook
 
-给 AI Agent 的简体中文执行手册。把一个原生 macOS 窗口从需求、结构和交互做到实窗验收。覆盖 SwiftUI、AppKit、中文输入、大结果表、窗口动效、辅助功能和打包复验。
+给 AI 编程助手的原生 Mac 界面改造手册。支持 SwiftUI、AppKit 和两者混用的工程。用一个真实窗口验证新外观，保住原有的快捷键、焦点、选区、撤销与低版本行为，再推广到整个应用。
 
-**在 Codex 中使用**　把下面这行发给 Codex。安装后，直接描述要做的 macOS 界面，也可以用 `$macos-liquid-glass` 指定调用。[安装与更新](INSTALL.md) · [Skill 入口](skills/macos-liquid-glass/SKILL.md) · [本机实测记录](docs/skill-verification.md)
+**[已有应用改造流程](reference/retrofit.md) · [SwiftUI 画布示例](reference/swiftui-retrofit.md) · [AppKit 悬浮条示例](reference/appkit-retrofit.md) · [故障速查](reference/troubleshooting.md)**
+
+## 在另一个项目里直接用
+
+第一次使用，把下面这行发给 Codex。[安装、升级和回滚](INSTALL.md) · [技能入口](skills/macos-liquid-glass/SKILL.md) · [实测记录](docs/skill-verification.md)
 
 ```text
 $skill-installer 请安装 https://github.com/wondersus/liquid-glass-agent-playbook/tree/main/skills/macos-liquid-glass
 ```
 
-先读 [AGENTS.md](AGENTS.md)，把 [实施任务单](templates/implementation-brief.md) 与 [验收记录](templates/acceptance-report.json) 复制到你的目标工程。读取 [工作流清单](workflow.json) 获取步骤依赖和各自需要保存的证据。手册、模板和案例可以独立检出。
+在目标工程打开新对话，粘贴这一段即可。
+
+```text
+$macos-liquid-glass 把这个 Mac 应用改成原生液态玻璃界面。先识别现有框架和主操作，保留最低系统版本、快捷键和业务逻辑。先改一个主窗口，验证浅深色、窄窗、键盘和辅助设置，再按同一规则完成其余界面。直接实施，最后列出改动、实测结果和未覆盖项。
+```
+
+只想先看方案时，用「只读评审，给出涉及的文件、最小改动和回退条件」。不用 Codex 时，把 [AGENTS.md](AGENTS.md) 和 [工作流](workflow.json) 交给其他助手，保留本手册的相对路径。
+
+## 先选一条适合项目的路
+
+| 起点 | 做什么 | 怎样判断改对了 |
+| --- | --- | --- |
+| 已有应用 | [只读盘点](skills/macos-liquid-glass/scripts/audit_ui.py)定位窗口与宿主，对照原版、新 SDK 原样构建和局部改动 | 能解释每一层材质由谁绘制，原任务仍能完成 |
+| SwiftUI | [运行缩放画布](reference/swiftui-retrofit.md)，看原生工具栏与自定义悬浮条的分工 | 放大两次，切换背景后仍为 150%，重置回 100% |
+| AppKit 或混合工程 | [复用现有按钮](reference/appkit-retrofit.md)，保留响应链与布局归属 | 旧动作只执行一次，切换材质后仍能操作 |
+| 新建或局部排错 | 按下表选步骤，或从[症状](reference/troubleshooting.md)反查 | 有可复现的操作、结果和验收边界 |
+
+编辑器测组字与撤销，播放器测拖动与全屏，绘图工具测缩放与命中。[按软件类型选择验收动作](reference/retrofit.md)。只改原生部分的混合工程应明确标出跨平台内容的范围。
+
+## 15 个按需使用的步骤
+
+[任务单](templates/implementation-brief.md)和[验收报告](templates/acceptance-report.json)用于需要留档的项目。临时测量在工程外完成。只跑适用步骤，把实测、模拟与未覆盖项分开记录。
 
 | 顺序 | 执行步骤 | 完成时手里有什么 |
 | --- | --- | --- |
@@ -30,4 +55,4 @@ $skill-installer 请安装 https://github.com/wondersus/liquid-glass-agent-playb
 
 [最小演练](reference/rehearsal.md) 提供合成夹具、精确的预期结果和可直接重走的窗口操作。遇到组件故障，用 [故障索引](reference/troubleshooting.md) 定位对应步骤。用 [实战复盘](reference/case-study.md) 对照从搜索文字偏高到安装包首击修复的证据链。[官方文档和开源代码入口](reference/sources.md) 可用于重新核对 API、版本与借鉴方式。
 
-示例参数源自一款中文本机搜索应用。把它们写入项目任务单作为初值，再依据你的字体、屏幕、结果规模和任务频率重新校准。
+搜索专项的案例参数来自一款中文本机搜索应用。按目标项目的字体、屏幕和任务频率重新校准。

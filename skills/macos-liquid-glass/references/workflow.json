@@ -3,16 +3,17 @@
   "language": "zh-CN",
   "scope": "macOS native SwiftUI and AppKit",
   "entrypoint": "../SKILL.md",
+  "retrofit_guide": "reference/retrofit.md",
   "brief_template": "templates/implementation-brief.md",
   "report_template": "templates/acceptance-report.json",
   "execution": {
     "mode": "从前置步骤向后执行",
-    "evidence_paths": "目标工程中可重复访问的相对路径。外部发布链接使用 URL",
+    "evidence_paths": "按约定的脱敏证据目录记录相对路径，临时测量只保留结论。外部发布链接使用 URL",
     "status": {
       "pass": "已执行适用验收，记录所用证据",
       "fail": "实际行为或测量未达到已声明的门槛",
       "blocked": "缺少具体设备、权限、数据或依赖，验收未能执行",
-      "not_applicable": "目标没有该项能力，说明原因"
+      "not_applicable": "目标没有该组件或任务不涉及该项，说明原因"
     },
     "prerequisite_rule": "依赖项完成或经证据说明不适用后再完成对应验收。资料收集和独立测试可以提前",
     "completion_rule": "用户要求的项均已通过，或者准确报告阻断项及其影响"
@@ -214,7 +215,7 @@
         "12",
         "13"
       ],
-      "applies_when": "本地交付或外部发布时",
+      "applies_when": "要求安装、制包或发布时",
       "evidence": [
         "installation_and_release",
         "handoff"

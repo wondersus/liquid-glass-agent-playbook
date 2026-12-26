@@ -1,5 +1,28 @@
 # 本机安装与触发实测
 
+## 现有应用改造版
+
+Apple Silicon，macOS 27.3，macOS 27.2 SDK。从本机工作树同步后逐文件比对。以下结果针对指南与随包示例，不能代替目标应用验收。
+
+| 项目 | 方法与结果 |
+| --- | --- |
+| 安装和发现 | 内置 `quick_validate.py` 通过。从仓库外的空目录强制刷新 `skills/list`，恰好一个用户级同名技能，已启用，描述为新版。 |
+| 自然触发 | 从空目录用 `codex exec` 只读提问，未写技能名。工具记录显示成功读取安装版 `SKILL.md`、改造流程和两个示例。返回三步方案，保留 macOS 13，区分窗口和播放条的材质归属。 |
+| 工作流与示例 | `python3 scripts/sync_skill.py --check-swift` 核对 25 份配套资源、步骤依赖、证据键和包内链接。6 个独立 Swift 片段各按 macOS 12.0 与 27.2 部署目标通过 Swift 6 类型检查。 |
+| 只读盘点 | 在合成项目识别 SwiftUI、AppKit、混合宿主、窗口、工具栏、背景、材质与部署目标，跳过构建目录和符号链接。 |
+| AppKit | 对两枚已有按钮，在 270、380、500 pt 的画布中检查布局和原动作。24 pt 按钮加上下各 6 pt，宿主高度 36 pt。放大再缩小，数值从 100 到 125 再回 100。 |
+| SwiftUI | 合成宿主宽 320 和 520 pt 时缩放条适配尺寸均为 150 × 40 pt。离屏测试使用示例的动作表达式与绑定，确认切换背景后仍为 150%，重置为 100%，下限 50%，上限 200%。 |
+
+本轮触发用例可在其他空目录复用。
+
+```text
+我要把已有的 Mac 播放器改成原生液态玻璃 UI，主窗口用 AppKit，播放条是 NSHostingView 中的 SwiftUI，支持 macOS 13。只给三步改造与验收思路，不要改文件，200 字以内。
+```
+
+**本轮未覆盖**　SwiftUI 示例已启动，系统窗口捕获失败，未确认实窗点击与最终视觉。未在旧系统、VoiceOver 或改变系统辅助选项后做实机验收。
+
+## 早期安装版记录
+
 环境为 Apple Silicon、macOS 27.2.1、macOS 27.2 SDK、Codex CLI `0.174.0-alpha.17`。使用内置 `skill-installer` 从 GitHub 下载 [此次测试的提交](https://github.com/wondersus/liquid-glass-agent-playbook/commit/9da4aad109ac6f20095ab76d9605cfb5f43d7157)。
 
 ## 安装和发现

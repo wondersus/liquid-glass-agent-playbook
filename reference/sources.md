@@ -4,6 +4,8 @@
 
 ## Apple 系统实现
 
+- 先对照原样构建，观察系统工具栏、分组与内容边缘。[SwiftUI · WWDC25](https://developer.apple.com/videos/play/wwdc2025/323/) · [AppKit · WWDC25](https://developer.apple.com/videos/play/wwdc2025/310/)
+
 - 查系统控件如何适配新外观、导航和背景，确认自定义工作区的层次。[Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) · [Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
 - 查 SwiftUI 的 group、形状、tint、交互、union、id 和转场。[Applying Liquid Glass to custom views](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) · [Landmarks sample](https://developer.apple.com/documentation/swiftui/landmarks-building-an-app-with-liquid-glass)
 - 查 AppKit 的原生玻璃内容宿主、圆角、样式与容器。每个属性的实际可用性查 SDK 的 `NSGlassEffectView.h`。[NSGlassEffectView](https://developer.apple.com/documentation/appkit/nsglasseffectview) · [NSGlassEffectContainerView](https://developer.apple.com/documentation/appkit/nsglasseffectcontainerview)
