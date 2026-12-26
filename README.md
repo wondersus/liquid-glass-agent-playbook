@@ -27,6 +27,7 @@ $macos-liquid-glass 把这个 Mac 应用改成原生液态玻璃界面。先识�
 | 已有应用 | [只读盘点](skills/macos-liquid-glass/scripts/audit_ui.py)定位窗口与宿主，对照原版、新 SDK 原样构建和局部改动 | 能解释每一层材质由谁绘制，原任务仍能完成 |
 | SwiftUI | [运行缩放画布](reference/swiftui-retrofit.md)，看原生工具栏与自定义悬浮条的分工 | 放大两次，切换背景后仍为 150%，重置回 100% |
 | AppKit 或混合工程 | [复用现有按钮](reference/appkit-retrofit.md)，保留响应链与布局归属 | 旧动作只执行一次，切换材质后仍能操作 |
+| 背景影响阅读 | [只关闭主窗口背景透明](reference/window-background.md)，保留控件玻璃和系统辅助设置 | 切换立即生效，重启记住选择，其他窗口沿用原样式 |
 | 新建或局部排错 | 按下表选步骤，或从[症状](reference/troubleshooting.md)反查 | 有可复现的操作、结果和验收边界 |
 
 编辑器测组字与撤销，播放器测拖动与全屏，绘图工具测缩放与命中。[按软件类型选择验收动作](reference/retrofit.md)。只改原生部分的混合工程应明确标出跨平台内容的范围。

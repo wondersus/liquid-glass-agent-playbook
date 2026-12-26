@@ -16,6 +16,10 @@
 
 优先对照目标宿主。可独立运行[SwiftUI 画布](../reference/swiftui-retrofit.md)，或按[AppKit 示例](../reference/appkit-retrofit.md)复用已有按钮。下列片段展示局部细节。
 
+### 窗口背景影响阅读
+
+先分清窗后透色与控件内部对比度。用户希望保留按钮和工具栏的玻璃时，把实底开关限制在主窗口底板。按[窗口背景与偏好](../reference/window-background.md)接入设置并验证旧配置、辅助功能优先级和恢复原样。
+
 ### SwiftUI 原生控制层
 
 ```swift

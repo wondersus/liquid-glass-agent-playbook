@@ -50,6 +50,7 @@ python3 "$skill_dir/scripts/audit_ui.py" .
 
 - [SwiftUI 画布](swiftui-retrofit.md) 展示系统工具栏、原有状态绑定、自定义缩放条和低版本回退。已有原生工具栏时先采用它的默认行为。
 - [AppKit 原生宿主](appkit-retrofit.md) 展示原生按钮、布局约束和辅助设置切换。混合工程先定边界，别把两个示例叠在一起。
+- [主窗口实底开关](window-background.md)用于窗后颜色影响正文阅读、控件仍需原有玻璃的场景。
 - [材质规则](../steps/03-material.md) 用于多块自定义玻璃的间距、交互和融合。[动效](../steps/08-motion.md) 只在本次改变过渡或发现卡顿时展开。
 
 ## 5　先验一条主路径，再推广
