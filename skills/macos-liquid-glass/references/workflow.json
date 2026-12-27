@@ -112,7 +112,7 @@
         "02",
         "06"
       ],
-      "applies_when": "包含命令、开关、菜单或窗口面板时",
+      "applies_when": "包含命令、开关、分段选择、菜单或窗口面板时",
       "evidence": [
         "control_actions",
         "panel_lifecycle"

@@ -23,7 +23,7 @@ python3 "$skill_dir/scripts/audit_ui.py" .
 
 加 `--json` 可读取相对路径、行号和跳过情况。脚本只用 Python 3.9+ 标准库，跳过隐藏项、符号链接、常见构建与依赖目录。每条规则最多报三个文件，每文件只报首处。扫描上限为 30,000 个条目、2,000 个候选文件、每文件 1 MiB、总计 32 MiB。
 
-先看 `window`、`hosting`、`navigation`，确定窗口归属。再看 `toolbar`、`commands` 和 `edges`，核对工具栏、命令和安全区。最后对照 `glass`、`material`、`background`、`blur`，找同一区域重复绘制的证据。优先缩小到要改的模块。核对命中位置的祖先视图、编译条件和实际 target，再决定删哪一层。输出只提供定位线索，零命中、版本冲突或截断时直接追工程入口。没有 Python 时从上表手查即可。
+先看 `window`、`hosting`、`navigation`，确定窗口归属。再看 `toolbar`、`commands` 和 `edges`，核对工具栏、命令和安全区。对照 `segmented`、`pointer_tracking` 和 `search_input`，查谁接收拖动或编辑。最后对照 `glass`、`material`、`background`、`blur`，找同一区域重复绘制的证据。优先缩小到要改的模块。核对命中位置的祖先视图、编译条件和实际 target，再决定删哪一层。输出只提供定位线索，零命中、版本冲突或截断时直接追工程入口。没有 Python 时从上表手查即可。
 
 ## 2　做一次可比较的基线
 
@@ -50,6 +50,7 @@ python3 "$skill_dir/scripts/audit_ui.py" .
 
 - [SwiftUI 画布](swiftui-retrofit.md) 展示系统工具栏、原有状态绑定、自定义缩放条和低版本回退。已有原生工具栏时先采用它的默认行为。
 - [AppKit 原生宿主](appkit-retrofit.md) 展示原生按钮、布局约束和辅助设置切换。混合工程先定边界，别把两个示例叠在一起。
+- [分段角色对照](segmented-controls.md) 用相同数据试验系统跟手、松手提交和拖出取消，区分原生与兼容实现。
 - [主窗口实底开关](window-background.md)用于窗后颜色影响正文阅读、控件仍需原有玻璃的场景。
 - [材质规则](../steps/03-material.md) 用于多块自定义玻璃的间距、交互和融合。[动效](../steps/08-motion.md) 只在本次改变过渡或发现卡顿时展开。
 

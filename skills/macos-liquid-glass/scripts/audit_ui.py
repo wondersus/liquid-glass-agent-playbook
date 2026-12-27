@@ -31,6 +31,15 @@ UI = {
     "toolbar": (r"\b(?:NSToolbar(?:Item(?:Group)?|Delegate)?|ToolbarItem(?:Group)?|ToolbarSpacer|"
                 r"sharedBackgroundVisibility)\b|\.toolbar\b|<toolbar\b"),
     "navigation": r"\b(?:NavigationSplitView|NavigationStack|NSSplitView(?:Controller|Item)?|HSplitView|VSplitView)\b|\.inspector\b",
+    "segmented": (r"\b(?:NSSegmented(?:Control|Cell)|(?:Segmented|Tabs)PickerStyle)\b|"
+                  r"\.pickerStyle\s*\(\s*\.(?:segmented|tabs)\b|<segmented(?:Control(?:Cell)?|Cell)\b"),
+    "pointer_tracking": (r"\b(?:DragGesture|NSPanGestureRecognizer|NSTrackingArea)\b|"
+                         r"\.(?:highPriorityGesture|simultaneousGesture)\s*\(|"
+                         r"\b(?:mouseDown|mouseDragged|mouseUp|trackMouse)\s*(?:\(\s*with\b|:\s*\()|"
+                         r"\.(?:leftMouseDragged|eventTracking)\b"),
+    "search_input": (r"\bNS(?:SearchField(?:Cell)?|SearchToolbarItem)\b|<searchField(?:Cell)?\b|"
+                     r"\.searchable\s*\(|\b(?:[A-Z]\w*)?Search(?:Bar|Field)\s*\(|"
+                     r"\bTextField\s*\(\s*(?:\w+\s*)?,\s*text\s*:\s*\$(?:\w+\.)*(?:query|search(?:Query|Text)?)\b"),
     "edges": r"\b(?:safeAreaInset|safeAreaPadding|ignoresSafeArea|backgroundExtensionEffect|scrollEdgeEffectStyle|contentMargins)\b",
     "commands": r"\b(?:CommandGroup|CommandMenu|NSMenuItem|validateMenuItem|validateToolbarItem)\b|\.(?:keyboardShortcut|commands)\b",
     "glass": (r"\b(?:glassEffect(?:ID|Union|Transition)?|GlassEffectContainer|"

@@ -47,8 +47,8 @@ def check_links(files):
             raise ValueError(f"Unresolved skill link in {path.relative_to(skill)}: {link}")
 
 
-def check_swift(files):
-    sdk = ["xcrun", "--sdk", "macosx"]
+def check_swift(files, name):
+    sdk = ["xcrun", "--sdk", name]
     version = subprocess.check_output(sdk + ["--show-sdk-version"], text=True).strip()
     count = 0
     with tempfile.TemporaryDirectory() as directory:
@@ -56,6 +56,10 @@ def check_swift(files):
             if path.suffix != ".md" or path.parts[0] not in {"steps", "reference"}:
                 continue
             blocks = re.findall(r"^```swift\s*\n(.*?)^```\s*$", data.decode("utf-8"), re.M | re.S)
+            required = re.search(rb"^<!-- min-macos-sdk: (\d+) -->$", data, re.M)
+            if required and int(version.split(".")[0]) < int(required[1]):
+                print(f"Skipped {len(blocks)} Swift examples in {path} (requires SDK {int(required[1])}+).")
+                continue
             for index, code in enumerate(blocks, 1):
                 source = Path(directory) / f"{path.stem}-{index}.swift"
                 source.write_text(code, encoding="utf-8")
@@ -97,11 +101,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="write changed or missing references")
     parser.add_argument("--check-swift", action="store_true", help="type-check Swift examples on macOS")
+    parser.add_argument("--sdk", default="macosx", help="SDK name or path for --check-swift")
     args = parser.parse_args()
     expected = expected_files()
     check_links(expected)
     if args.check_swift:
-        check_swift(expected)
+        check_swift(expected, args.sdk)
     existing = {
         path.relative_to(REFERENCES) for path in REFERENCES.rglob("*")
         if path.is_file() and path.name != ".DS_Store"
