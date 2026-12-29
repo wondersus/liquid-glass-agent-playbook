@@ -31,6 +31,14 @@ UI = {
     "toolbar": (r"\b(?:NSToolbar(?:Item(?:Group)?|Delegate)?|ToolbarItem(?:Group)?|ToolbarSpacer|"
                 r"sharedBackgroundVisibility)\b|\.toolbar\b|<toolbar\b"),
     "navigation": r"\b(?:NavigationSplitView|NavigationStack|NSSplitView(?:Controller|Item)?|HSplitView|VSplitView)\b|\.inspector\b",
+    "button_style": (r"\.(?:buttonStyle|buttonBorderShape|menuStyle|[A-Za-z_]\w*(?:Button|Menu)Style)\s*\(|"
+                     r"\b(?:PrimitiveButtonStyle|ButtonStyle|NSButtonCell)\b|\.bezelStyle\s*=(?!=)"),
+    "value_menu": (r"\b(?:NSPopUpButton(?:Cell)?|NSComboBox(?:Cell)?|MenuPickerStyle)\b|"
+                   r"\.pickerStyle\s*\(\s*\.menu\b|<popUpButton(?:Cell)?\b"),
+    "hit_area": (r"\.(?:contentShape|allowsHitTesting)\s*\(|\bfunc\s+hitTest\s*\(|"
+                 r"\bhitTest\s*:\s*\(|\baccessibilityFrame\b"),
+    "window_capture": (r"\b(?:SCScreenshotManager|SCContentFilter|CGWindowListCreateImage|"
+                       r"bitmapImageRepForCachingDisplay|cacheDisplay)\b"),
     "segmented": (r"\b(?:NSSegmented(?:Control|Cell)|(?:Segmented|Tabs)PickerStyle)\b|"
                   r"\.pickerStyle\s*\(\s*\.(?:segmented|tabs)\b|<segmented(?:Control(?:Cell)?|Cell)\b"),
     "pointer_tracking": (r"\b(?:DragGesture|NSPanGestureRecognizer|NSTrackingArea)\b|"

@@ -1,7 +1,7 @@
 interface:
   display_name: "macOS 液态玻璃界面"
-  short_description: "从已有窗口入手，改造并验证 SwiftUI、AppKit 与混合界面的液态玻璃效果"
-  default_prompt: "使用 $macos-liquid-glass 改造这个 Mac 应用。先定位窗口和状态归属，保留原有操作与最低系统版本，从一个主窗口开始实现并验证，再推广到其他界面。"
+  short_description: "按控件角色优化 SwiftUI 和 AppKit 的液态玻璃层次，验证实窗外观与交互"
+  default_prompt: "使用 $macos-liquid-glass 优化这个 Mac 应用。保留操作和最低系统版本，按区域统一同类控件，去掉多余底板，在实窗核对外观、命中与操作结果。"
 
 policy:
   allow_implicit_invocation: true

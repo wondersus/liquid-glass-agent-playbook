@@ -4,6 +4,7 @@
   "scope": "macOS native SwiftUI and AppKit",
   "entrypoint": "AGENTS.md",
   "retrofit_guide": "reference/retrofit.md",
+  "control_consistency_guide": "reference/control-consistency.md",
   "brief_template": "templates/implementation-brief.md",
   "report_template": "templates/acceptance-report.json",
   "execution": {
@@ -61,7 +62,7 @@
       "depends_on": [
         "02"
       ],
-      "applies_when": "涉及原生玻璃材质时",
+      "applies_when": "涉及原生材质、控件层级或需要移除多余轮廓时",
       "evidence": [
         "material_inventory"
       ]
@@ -112,7 +113,7 @@
         "02",
         "06"
       ],
-      "applies_when": "包含命令、开关、分段选择、菜单或窗口面板时",
+      "applies_when": "包含命令、侧栏行、状态栏动作、开关、分段选择、菜单或窗口面板时",
       "evidence": [
         "control_actions",
         "panel_lifecycle"

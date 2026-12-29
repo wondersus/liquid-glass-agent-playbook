@@ -84,8 +84,7 @@ def expected_files():
     workflow = json.loads((ROOT / "workflow.json").read_bytes())
     workflow["entrypoint"] = "../SKILL.md"
     required_paths = [workflow["brief_template"], workflow["report_template"]]
-    if "retrofit_guide" in workflow:
-        required_paths.append(workflow["retrofit_guide"])
+    required_paths.extend(path for key, path in workflow.items() if key.endswith("_guide"))
     required_paths.extend(step["file"] for step in workflow["steps"])
     for path in required_paths:
         if Path(path) not in files:

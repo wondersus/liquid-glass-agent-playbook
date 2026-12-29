@@ -1,11 +1,13 @@
 ---
 name: macos-liquid-glass
-description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI in SwiftUI, AppKit or mixed hosts. 给已有 Mac 软件改液态玻璃 UI、新建原生窗口、改工具栏和侧栏、诊断分段拖动、重复背景、设置闪烁、中文输入、焦点、动效或辅助功能问题时使用。只涉及网页 CSS 或命令行逻辑时跳过。
+description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI in SwiftUI, AppKit or mixed hosts. 给 Mac 软件改液态玻璃、新建原生窗口、检查控件一致性或实窗验收时使用。适用于玻璃过重、行内按钮突兀、尺寸不齐、菜单与分段、设置闪烁、中文输入、焦点、动效和辅助功能问题。只涉及网页 CSS 或命令行逻辑时跳过。
 ---
 
 # macOS 液态玻璃界面
 
 在用户的目标工程中工作。文档链接和脚本路径相对于本 `SKILL.md`。先看目标项目的约定、改动与构建入口。只读评审只交付依据、建议和验证方案。要求实现时，按下面的路径直接做到可验证的改动。
+
+**先看整窗，再看控件。** 按所在区域、动作层级和状态判断是否需要独立轮廓。即使用户要求全面统一，也要逐类检查已有宿主。侧栏导航与状态栏次要操作优先保留原生行或无边框按钮。表单内的同级控件核对外沿和命中。遇到过度装饰、同类控件不齐或截图漏测，先读[控件一致性与实窗取证](references/reference/control-consistency.md)。
 
 ## 给已有应用改造
 
@@ -23,6 +25,7 @@ description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI 
 
    | 用户正在做什么 | 优先打开 |
    | --- | --- |
+   | 玻璃用力过猛、按钮尺寸不统一、只在用户机器复现 | [按角色决定保留或移除](references/reference/control-consistency.md) · [12 实窗](references/steps/12-functional-verification.md) |
    | 建窗口、分栏、自适应导航，或改变玻璃底色、分组与层次 | [02 布局](references/steps/02-window-layout.md) · [03 材质](references/steps/03-material.md) |
    | 只让主窗口背景不透明，保留控件玻璃 | [窗口背景与偏好](references/reference/window-background.md) · [11 辅助功能](references/steps/11-accessibility.md) |
    | 定字重、符号与间距，修搜索文字偏移、首击或中文候选 | [04 排版](references/steps/04-typography-icons.md) · [05 墨迹与几何](references/steps/05-search-geometry.md) · [06 输入与焦点](references/steps/06-input-focus.md) |
@@ -31,7 +34,7 @@ description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI 
    | 处理异步列表、滚动、选择或交互延迟 | [09 结果与身份](references/steps/09-results-and-index.md) · [13 性能](references/steps/13-performance-verification.md) |
    | 验证系统外观、可访问性、最终窗口或交付包 | [11 辅助功能](references/steps/11-accessibility.md) · [12 实窗](references/steps/12-functional-verification.md) · [14 交付](references/steps/14-release.md) |
 
-3. **执行和取证。** 遵循步骤页中的「输入 → 操作 → 验收 → 失败后」。让系统材质承载导航和交互，保留原生控件的语义、编辑器身份及系统偏好分支。把观察落到对应层，例如从合成窗口量文字墨迹，在当前 field editor 验证组字，动画重定向从 presentation layer 取当前位置。案例参数只作为初值，在当前字体、窗口、缩放和构建上复验。
+3. **执行和取证。** 先确认目标控件在本次窗口和模式下真实存在。用合成窗原图看层次、外沿与墨迹，用辅助功能树查角色和值，再从真实控件边缘和键盘验证动作、取消及恢复。组字看当前 field editor，动画中断看 presentation layer。工具没显示目标时，修正夹具或标明未测。保留原生语义、编辑器身份及系统偏好分支。案例参数只作初值。
 4. **收束。** 按用户实际会走的入口复测。需要书面交接时，用 [任务单](references/templates/implementation-brief.md) 和 [验收记录](references/templates/acceptance-report.json) 关联步骤与证据。`pass` 对应已经执行且达到门槛的验收，`fail` 保留未达标的观测，`blocked` 说明缺少的环境或材料，`not_applicable` 说明范围。纯咨询可在回复里直接给出结论、依据和待测项。打包或对外发布只随用户的交付范围执行。
 
 定位到症状再查 [故障索引](references/reference/troubleshooting.md)。需要合成夹具时读 [最小演练](references/reference/rehearsal.md)，对照测量条件时读 [实战记录](references/reference/case-study.md)，核对原生 API 和源码时读 [来源](references/reference/sources.md)。
