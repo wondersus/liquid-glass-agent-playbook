@@ -25,12 +25,13 @@ description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI 
 
    | 用户正在做什么 | 优先打开 |
    | --- | --- |
-   | 玻璃用力过猛、按钮尺寸不统一、只在用户机器复现 | [按角色决定保留或移除](references/reference/control-consistency.md) · [12 实窗](references/steps/12-functional-verification.md) |
+   | 玻璃过重、高亮与外框圆角不贴合、尺寸不齐、只在用户机器复现 | [按角色决定保留或移除](references/reference/control-consistency.md) · [03 圆角与材质](references/steps/03-material.md) · [12 实窗](references/steps/12-functional-verification.md) |
    | 建窗口、分栏、自适应导航，或改变玻璃底色、分组与层次 | [02 布局](references/steps/02-window-layout.md) · [03 材质](references/steps/03-material.md) |
    | 只让主窗口背景不透明，保留控件玻璃 | [窗口背景与偏好](references/reference/window-background.md) · [11 辅助功能](references/steps/11-accessibility.md) |
    | 定字重、符号与间距，修搜索文字偏移、首击或中文候选 | [04 排版](references/steps/04-typography-icons.md) · [05 墨迹与几何](references/steps/05-search-geometry.md) · [06 输入与焦点](references/steps/06-input-focus.md) |
-   | 分段条只能点、拖不动、松手跳回，或要核对系统玻璃交互 | [分段角色对照与实窗拖选](references/reference/segmented-controls.md) · [07 控件](references/steps/07-controls-and-panels.md) |
+   | 分段条只能点、拖出松手跳回、越界后应就近选值 | [分段角色对照与实窗拖选](references/reference/segmented-controls.md) · [07 控件](references/steps/07-controls-and-panels.md) |
    | 做设置、菜单、侧栏动效、加载或恢复 | [07 控件](references/steps/07-controls-and-panels.md) · [08 动效](references/steps/08-motion.md) · [10 状态](references/steps/10-workflow-states.md) |
+   | 按钮卡顿、播放反馈延迟、后台按键与实际结果不一致 | [12 实窗与焦点](references/steps/12-functional-verification.md) · [13 响应与输出](references/steps/13-performance-verification.md) |
    | 处理异步列表、滚动、选择或交互延迟 | [09 结果与身份](references/steps/09-results-and-index.md) · [13 性能](references/steps/13-performance-verification.md) |
    | 验证系统外观、可访问性、最终窗口或交付包 | [11 辅助功能](references/steps/11-accessibility.md) · [12 实窗](references/steps/12-functional-verification.md) · [14 交付](references/steps/14-release.md) |
 

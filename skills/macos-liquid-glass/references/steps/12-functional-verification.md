@@ -24,6 +24,10 @@
 - 独立 AppKit 演示在 `NSApplication.run()` 内运行。需要定时送事件时，先确认跟踪期间定时器所处的 RunLoop 模式。在异步 Swift Testing 宿主先用 `window.sendEvent` 向指定测试窗逐个发事件。若按下会阻塞等待松手，在独立有超时保护的应用宿主验证，别在同一阻塞栈之后才安排松手。
 - 本机曾遇到 `NSApp.postEvent` 停止测试宿主的主循环，进程返回 0，XML 只有起始标签。报告须能完整解析，包含目标用例及完成状态。逐项区分通过、失败、跳过和缺失，再决定能否交付。[分段实测](../reference/segmented-controls.md)
 
+### 把焦点来源记进按键结果
+
+发送按键前记录进程是否激活、[关键窗口](https://developer.apple.com/documentation/appkit/nsapplication/keywindow)和[第一响应者](https://developer.apple.com/documentation/appkit/nswindow/firstresponder)。若后台夹具指定关键窗口或直接调用按键处理函数，注明“模拟焦点”，结论仅覆盖该入口之后的行为。后台按键无效时先查事件到达了哪一层。需要证明快捷键归属时，在前台窗口用相同按键对照主控件、搜索框、弹层和外部编辑器，逐项记录谁处理了它、主窗口的值是否改变。没有前台证据时单列未测。
+
 ### 核实采到的是哪一帧
 
 抓取前台交互时，除了 PID 和窗口 ID，再核对 `NSApp.isActive`、`window.isKeyWindow`、`window.frame` 和捕获过滤器的 `contentRect`。统一阴影和标题栏范围后，按 `pointPixelScale` 换算预期像素。曾经在目标窗口 ID 正确时拿到倾斜的小缩略图。此时重新激活测试窗，等到几何稳定再取图，避免把缩略图放大用于测量。验证非活动窗时保留所需失焦状态，另核对无遮挡和真实尺寸。
