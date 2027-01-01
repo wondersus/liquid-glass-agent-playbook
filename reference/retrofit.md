@@ -14,7 +14,7 @@
 | 菜单栏程序或 `NSPanel` | 状态项、弹层锚点、关闭策略、第一响应者 | 保留激活策略。先看系统菜单或弹层自带的材质 |
 | Electron、Tauri、Qt、Flutter、网页或游戏引擎 | 逐项确认窗口外壳与内容的渲染技术 | 只改已授权的原生边界。纯网页效果标作近似，禁止为换肤自行重写框架 |
 
-可用随 Skill 安装的 `scripts/audit_ui.py` 快速找入口。**在目标工程根执行**，脚本路径取自本次读到的 `SKILL.md` 同级目录。仓库版在 `skills/macos-liquid-glass/scripts/`。下面的路径适用于默认用户安装。
+可用随 Skill 安装的 `scripts/audit_ui.py` 快速找入口。**在目标工程根执行**，脚本路径取自本次读到的 `SKILL.md` 同级目录。仓库版在 `skills/macos-liquid-glass/scripts/`。下例使用 Codex 的默认路径。Antigravity 可将 `skill_dir` 指向 `~/.gemini/config/skills/macos-liquid-glass`，Freehand 的默认个人路径为 `~/.freehand/skills/macos-liquid-glass`。若技能安装在项目内，按实际入口定位。
 
 ```sh
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/macos-liquid-glass"
@@ -22,6 +22,8 @@ python3 "$skill_dir/scripts/audit_ui.py" .
 ```
 
 加 `--json` 可读取相对路径、行号和跳过情况。脚本只用 Python 3.9+ 标准库，跳过隐藏项、符号链接、常见构建与依赖目录。每条规则最多报三个文件，每文件只报首处。扫描上限为 30,000 个条目、2,000 个候选文件、每文件 1 MiB、总计 32 MiB。
+
+处理[高频交互](blulet.md)时，`drop_destination` 定位外部拖放接收方，`pointer_tracking` 定位窗口内跟踪。`layer_animation` 和 `window_visibility` 分别提示过渡层与可见性、缩放相关代码。沿调用链确认谁停止刷新、谁在重新显示时同步状态。静态命中不能证明每帧都在做有效工作。
 
 做[控件一致性审查](control-consistency.md)时，按 `button_style` 找原生及项目包装样式，按 `value_menu` 找弹出选值控件，按 `hit_area` 找命中或辅助边界，按 `window_capture` 确认现有截图方式。若命中项目包装，沿包装名称找全调用点。`truncated` 非空时按子目录缩小范围。脚本不能判断真实样式、目标有无显示、捕获是否包含合成层或控件能否点击。
 

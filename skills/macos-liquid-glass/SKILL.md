@@ -30,6 +30,8 @@ description: Retrofit, design, diagnose and verify native macOS Liquid Glass UI 
    | 只让主窗口背景不透明，保留控件玻璃 | [窗口背景与偏好](references/reference/window-background.md) · [11 辅助功能](references/steps/11-accessibility.md) |
    | 定字重、符号与间距，修搜索文字偏移、首击或中文候选 | [04 排版](references/steps/04-typography-icons.md) · [05 墨迹与几何](references/steps/05-search-geometry.md) · [06 输入与焦点](references/steps/06-input-focus.md) |
    | 分段条只能点、拖出松手跳回、越界后应就近选值 | [分段角色对照与实窗拖选](references/reference/segmented-controls.md) · [07 控件](references/steps/07-controls-and-panels.md) |
+   | 网格分合时闪白、进度断开、右半格焦点丢失 | [Blulet 分合与光标](references/reference/blulet.md) · [08 动效](references/steps/08-motion.md) |
+   | 文件进窗需引导、仅局部可放，或重扫后选错对象 | [落点与提交](references/reference/blulet.md) · [07 控件](references/steps/07-controls-and-panels.md) · [09 身份](references/steps/09-results-and-index.md) |
    | 做设置、菜单、侧栏动效、加载或恢复 | [07 控件](references/steps/07-controls-and-panels.md) · [08 动效](references/steps/08-motion.md) · [10 状态](references/steps/10-workflow-states.md) |
    | 按钮卡顿、播放反馈延迟、后台按键与实际结果不一致 | [12 实窗与焦点](references/steps/12-functional-verification.md) · [13 响应与输出](references/steps/13-performance-verification.md) |
    | 处理异步列表、滚动、选择或交互延迟 | [09 结果与身份](references/steps/09-results-and-index.md) · [13 性能](references/steps/13-performance-verification.md) |

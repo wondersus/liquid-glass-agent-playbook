@@ -5,6 +5,7 @@
   "entrypoint": "../SKILL.md",
   "retrofit_guide": "reference/retrofit.md",
   "control_consistency_guide": "reference/control-consistency.md",
+  "blulet_guide": "reference/blulet.md",
   "brief_template": "templates/implementation-brief.md",
   "report_template": "templates/acceptance-report.json",
   "execution": {

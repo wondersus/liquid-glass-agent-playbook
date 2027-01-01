@@ -6,19 +6,21 @@
 
 ## 在另一个项目里直接用
 
-第一次使用，把下面这行发给 Codex。[安装、升级和回滚](INSTALL.md) · [技能入口](skills/macos-liquid-glass/SKILL.md) · [实测记录](docs/skill-verification.md)
+Codex、Google Antigravity 和 Microsoft Freehand 使用同一份技能包。[Antigravity 与 Freehand 安装](INSTALL.md#多客户端安装) · [安装、升级和回滚](INSTALL.md) · [技能入口](skills/macos-liquid-glass/SKILL.md) · [实测记录](docs/skill-verification.md)
+
+在 Codex 中可以直接发送下面一行。
 
 ```text
 $skill-installer 请安装 https://github.com/wondersus/liquid-glass-agent-playbook/tree/main/skills/macos-liquid-glass
 ```
 
-在目标工程打开新对话，粘贴这一段即可。
+在目标工程新建对话。Codex 用下面的写法，Antigravity 把开头换成 `/macos-liquid-glass`，Freehand 写「请使用 macos-liquid-glass 技能」。
 
 ```text
 $macos-liquid-glass 把这个 Mac 应用改成原生液态玻璃界面。先识别现有框架、主操作和已有底材，保留最低系统版本、快捷键和业务逻辑。按角色统一同类控件，让侧栏行和状态栏次要操作保持轻量。从主窗口开始，确认相关控件在真实运行模式下出现，对照整窗与局部，再用鼠标和键盘验证。覆盖浅深色、窄窗和辅助设置，随后处理其余界面。直接实施，最后列出改动、实测结果和未覆盖项。
 ```
 
-只想先看方案时，用「只读评审，给出涉及的文件、最小改动和回退条件」。不用 Codex 时，把 [AGENTS.md](AGENTS.md) 和 [工作流](workflow.json) 交给其他助手，保留本手册的相对路径。
+只想先看方案时，用「只读评审，给出涉及的文件、最小改动和回退条件」。其他不支持技能目录的助手可读取 [AGENTS.md](AGENTS.md) 和 [工作流](workflow.json)，保留本手册的相对路径。
 
 ## 先选一条适合项目的路
 
@@ -29,6 +31,7 @@ $macos-liquid-glass 把这个 Mac 应用改成原生液态玻璃界面。先识�
 | SwiftUI | [运行缩放画布](reference/swiftui-retrofit.md)，看原生工具栏与自定义悬浮条的分工 | 放大两次，切换背景后仍为 150%，重置回 100% |
 | AppKit 或混合工程 | [复用现有按钮](reference/appkit-retrofit.md)，保留响应链与布局归属 | 旧动作只执行一次，切换材质后仍能操作 |
 | 分段条看起来像玻璃，却只能点 | [打开三种原生角色对照窗口](reference/segmented-controls.md)，比较同一路径上的滑块与动作次数 | 录下两格之间的一帧，核对松手与拖出取消后的真实状态 |
+| 分合闪烁、拖入不知放哪里、搜索重扫后选错行 | [Blulet 实战](reference/blulet.md)，复现播放中分格、反向和松手 | 查同一时刻的进度、焦点、落点与实际动作次数 |
 | 背景影响阅读 | [只关闭主窗口背景透明](reference/window-background.md)，保留控件玻璃和系统辅助设置 | 切换立即生效，重启记住选择，其他窗口沿用原样式 |
 | 新建或局部排错 | 按下表选步骤，或从[症状](reference/troubleshooting.md)反查 | 有可复现的操作、结果和验收边界 |
 

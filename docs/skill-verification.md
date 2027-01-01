@@ -1,5 +1,20 @@
 # 本机安装与触发实测
 
+## Blulet 案例与三个客户端的本地发现
+
+同一份[技能目录](../skills/macos-liquid-glass)分别安装到三个客户端。每份均有 32 个文件，按相对路径及 SHA-256 与仓库逐一核对。入口指向本地资料，29 份资源通过同步检查，工作流的 15 步与验收模板对应。
+
+| 客户端 | 观察到的结果 |
+| --- | --- |
+| Google Antigravity App 2.43.1 | 在「插件 → 已安装 → Skill 与规则」看到 `/macos-liquid-glass`，标为全局安装、本地可用 |
+| Microsoft Freehand 0.2.1 | 从空目录运行 `freehand skills`，列出名称、描述和 `~/.freehand/skills/macos-liquid-glass/SKILL.md` |
+| Codex CLI 0.180.0-alpha.5.1 | 从空目录调用 `skills/list` 强制刷新，返回一个同名条目，用户级、已启用 |
+
+使用[多客户端安装说明](../INSTALL.md#多客户端安装)中的本地目录。此轮检查了发现机制和配套工具，没有向模型发送测试对话，也没有上传技能到远程会话。
+
+- 三份安装各自在手册目录外运行只读盘点。对 [Blulet 的原生模块](https://github.com/wondersus/Blulet/tree/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx) 扫描了 14 个候选文件，在 Surface 找到拖放，在 PadMotion 找到展示层，在 Pads 找到窗口可见性检查。另用 Swift 和 Objective-C++ 片段核对行号，排除注释、字符串和构建目录内的样本。
+- 在 Apple Silicon 上用 SDK 27.2 和 Swift 6 检查 10 个独立示例，部署目标分别为 macOS 12.0、27.2。[分格示例](../reference/blulet.md)另做编译运行。起点 −9、0、3，宽度 0 至 1,091，间距 0、1、8、16，列数 1、4、8、16、32，共 65,520 个组合。验证左右端点、等距、相邻宽度最多相差 1 px、空间不足时返回空结果。另测文中示例、零列和负间距。几何验证不涵盖实际显示帧率。
+
 ## 控件层级与实窗漏测
 
 Apple Silicon，macOS 27.3，SDK 27.2。使用临时目录与合成文件。两张图来自同一台机器、同一字体、900 × 582 pt 的活动窗口和 184 pt 侧栏，均为原始 2× 窗口左下角的 900 × 158 px 区域。七位数计数和桌面权限结果由测试代码提供，没有变更系统权限。

@@ -45,6 +45,14 @@ UI = {
                          r"\.(?:highPriorityGesture|simultaneousGesture)\s*\(|"
                          r"\b(?:mouseDown|mouseDragged|mouseUp|trackMouse)\s*(?:\(\s*with\b|:\s*\()|"
                          r"\.(?:leftMouseDragged|eventTracking)\b"),
+    "drop_destination": (r"\b(?:NSDraggingDestination|registerForDraggedTypes|draggingEntered|draggingUpdated|"
+                         r"prepareForDragOperation|performDragOperation|DropDelegate)\b|"
+                         r"\.(?:onDrop|dropDestination)\s*\("),
+    "layer_animation": (r"\b(?:CABasicAnimation|CASpringAnimation|CAKeyframeAnimation|presentationLayer|"
+                        r"needsDisplayForKey)\b|\.presentation\s*\(\s*\)"),
+    "window_visibility": (r"\b(?:occlusionState|NSWindowDidChangeOcclusionStateNotification|"
+                          r"didChangeOcclusionStateNotification|viewDidChangeBackingProperties|"
+                          r"windowDidChangeOcclusionState)\b"),
     "search_input": (r"\bNS(?:SearchField(?:Cell)?|SearchToolbarItem)\b|<searchField(?:Cell)?\b|"
                      r"\.searchable\s*\(|\b(?:[A-Z]\w*)?Search(?:Bar|Field)\s*\(|"
                      r"\bTextField\s*\(\s*(?:\w+\s*)?,\s*text\s*:\s*\$(?:\w+\.)*(?:query|search(?:Query|Text)?)\b"),

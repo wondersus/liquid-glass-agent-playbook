@@ -27,3 +27,14 @@
 
 - 相对亮度与对比度比值公式用于本手册的墨迹诊断，玻璃实际可读性还需结合背景、几何和辅助功能验收。[W3C WCAG 2.2 对比度解释](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 - 历史数据记录了同一文件索引上的对照轮次，并用实际安装盘重复首击、字段、侧栏和结果验证。[Everything v0.21.1 验收记录](https://github.com/wondersus/Everything/blob/v0.21.1/docs/VALIDATION.md) · [逐轮性能样本](https://github.com/wondersus/Everything/blob/v0.21.1/docs/search-ui-iterations.json)
+
+## Blulet
+
+[实战案例](blulet.md)采用 [Blulet 1.5.2](https://github.com/wondersus/Blulet/tree/5b5341318d30eb0aaef92129547e57236c66c7bf) 解释实现。历史观察对应案例表中注明的各版本。
+
+- [NSGlassEffectView](https://developer.apple.com/documentation/appkit/nsglasseffectview) 与 [Surface 的材质切换](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/Surface_mac.mm#L154-L190) 展示如何接入同一个内容视图。自有容器要保住控件身份和备用底色。
+- [CALayer 展示层](https://developer.apple.com/documentation/quartzcore/calayer/presentation%28%29)提供当前画面的近似状态。[过渡层](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/PadMotion_mac.mm#L141-L264)管理首帧、反向和完成代次，[按钮布局](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/Pads_mac.mm#L664-L696)管理焦点、顺序和命中。
+- [NSDraggingDestination](https://developer.apple.com/documentation/appkit/nsdraggingdestination)、[接收与清理](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/Surface_mac.mm#L481-L535) 和 [按文件类型选目标](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/App_mac.mm#L249-L280) 说明窗口内引导、有效落点和最终提交各在何时发生。
+- [短名单和搜索全集](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/PluginRefresh_mac.mm#L251-L276)、[选中项与输入法](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/EffectPicker_mac.mm#L326-L401) 和 [提交前校验原槽](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/App_mac.mm#L654-L675) 可对照检查不同身份。
+- [播放命令](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/App_mac.mm#L440-L515) 和 [设备队列及输出回调](https://github.com/wondersus/Blulet/blob/5b5341318d30eb0aaef92129547e57236c66c7bf/src/native/blulet.fx/Output_mac.mm#L118-L217) 将按键响应、设备就绪及暂停时的位置推进分开。
+- [FX 1.4.0 分合与焦点测试](https://github.com/wondersus/Blulet/blob/5b1cefa17cca8c6148dc56f0a8a8a46f6bd3287d/tests/Blulet/FXPads_mac.mm#L92-L129) 和 [间距、滑轨落点测试](https://github.com/wondersus/Blulet/blob/5b1cefa17cca8c6148dc56f0a8a8a46f6bd3287d/tests/Blulet/FXRails_mac.mm#L16-L65) 提供合成操作与断言。实窗逐帧检查另行记录。
